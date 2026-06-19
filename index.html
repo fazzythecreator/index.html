@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Single File Website</title>
+    <style>
+        /* --- CSS STYLES --- */
+        
+        /* 1. CSS Variables for easy theming */
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --primary-color: #3b82f6;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --transition-speed: 0.3s;
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+        }
+
+        /* 2. Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* 3. Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Button Styling */
+        button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .theme-toggle {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        /* 4. Layout & Sections */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.8;
+        }
+
+        /* 5. Grid for Cards */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* 6. Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+            opacity: 0.7;
+        }
+
+        /* 7. Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none; /* Hides links on tiny screens for simplicity */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- HTML STRUCTURE --- -->
+    
+    <nav>
+        <a href="#" class="logo">DevFlow.</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+        </div>
+        <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+    </nav>
+
+    <header class="hero">
+        <h1>Everything in one place.</h1>
+        <p>This is a complete, responsive website built entirely inside a single file. No external CSS files, no external JavaScript files. Just pure simplicity.</p>
+        <button onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">
+            Explore Features
+        </button>
+    </header>
+
+    <main class="container">
+        <h2 id="about" style="text-align: center; margin-bottom: 3rem;">How it works</h2>
+        
+        <section id="features" class="features">
+            <div class="card">
+                <h3>HTML Structure</h3>
+                <p>The skeleton of the page is written right here in the body tag. It uses semantic HTML5 tags like nav, header, main, and section.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Embedded CSS</h3>
+                <p>All the styling is located in the &lt;style&gt; block at the top. It uses CSS variables so you can easily change the color scheme later.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Inline JavaScript</h3>
+                <p>The interactivity, like the dark mode toggle at the top right, is powered by a small script located at the bottom of the file.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Single File Website. Built with simplicity in mind.</p>
+    </footer>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        // Select the button
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        // Add a click event listener
+        themeToggleBtn.addEventListener('click', () => {
+            // Toggle the 'dark-mode' class on the body element
+            document.body.classList.toggle('dark-mode');
+            
+            // Update the button text based on the current theme
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggleBtn.textContent = '☀️ Light Mode';
+            } else {
+                themeToggleBtn.textContent = '🌙 Dark Mode';
+            }
+        });
+    </script>
+
+</body>
+</html>
